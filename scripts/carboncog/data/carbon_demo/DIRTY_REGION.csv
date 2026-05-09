@@ -1,0 +1,30 @@
+# Source: CarbonCog smoke-test trace - dirty region (coal-heavy grid)
+# Purpose: high CI representative of fossil-dominated grids; both the
+# mobile user's location grid and dirtier edge sites use this trace.
+# The point is to make local execution non-trivially carbon-expensive,
+# while still allowing CCD to flip the answer when comm dominates.
+timestamp,gCO2eq_per_kWh
+1735689600,650
+1735689660,640
+1735689720,660
+1735689780,635
+1735689840,655
+1735689900,645
+1735689960,650
+1735690020,660
+1735690080,640
+1735690140,655
+1735690200,645
+1735690260,650
+1735690320,665
+1735690380,640
+1735690440,650
+1735690500,655
+1735690560,635
+1735690620,650
+1735690680,645
+1735690740,660
+1735690800,650
+1735690860,640
+1735690920,655
+1735690980,650

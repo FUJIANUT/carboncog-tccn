@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<!--
+  Paper3 (CarbonCog) workload mix.
+
+  Tasks span the data-to-compute spectrum so that CCD shows up in the
+  expected places:
+
+    - VIDEO_ANALYTICS / SENSOR_BURST: large upload, modest compute -> the
+      classical CCD scenario; a network-oblivious orchestrator will
+      blindly offload these and burn comm carbon, while CarbonCog
+      should keep them local (or compress them).
+    - HEALTH_INFERENCE: balanced.
+    - HEAVY_COMP: low data, large compute -> offloading wins clearly,
+      CarbonCog should select the cleanest reachable edge.
+    - INFOTAINMENT: small upload, large download -> shows the down-link
+      side of CCD.
+    - IOT_PING: tiny everything -> control task that costs nothing
+      either way.
+-->
+<applications>
+	<application name="VIDEO_ANALYTICS">
+		<usage_percentage>20</usage_percentage>
+		<prob_cloud_selection>20</prob_cloud_selection>
+		<poisson_interarrival>5</poisson_interarrival>
+		<delay_sensitivity>1</delay_sensitivity>
+		<active_period>45</active_period>
+		<idle_period>15</idle_period>
+		<data_upload>4500</data_upload>
+		<data_download>50</data_download>
+		<task_length>1500</task_length>
+		<required_core>1</required_core>
+		<vm_utilization_on_edge>20</vm_utilization_on_edge>
+		<vm_utilization_on_cloud>2</vm_utilization_on_cloud>
+		<vm_utilization_on_mobile>40</vm_utilization_on_mobile>
+		<max_delay_requirement>3.0</max_delay_requirement>
+	</application>
+	<application name="SENSOR_BURST">
+		<usage_percentage>20</usage_percentage>
+		<prob_cloud_selection>15</prob_cloud_selection>
+		<poisson_interarrival>4</poisson_interarrival>
+		<delay_sensitivity>1</delay_sensitivity>
+		<active_period>20</active_period>
+		<idle_period>10</idle_period>
+		<data_upload>3000</data_upload>
+		<data_download>20</data_download>
+		<task_length>500</task_length>
+		<required_core>1</required_core>
+		<vm_utilization_on_edge>10</vm_utilization_on_edge>
+		<vm_utilization_on_cloud>1</vm_utilization_on_cloud>
+		<vm_utilization_on_mobile>30</vm_utilization_on_mobile>
+		<max_delay_requirement>3.0</max_delay_requirement>
+	</application>
+	<application name="HEALTH_INFERENCE">
+		<usage_percentage>15</usage_percentage>
+		<prob_cloud_selection>20</prob_cloud_selection>
+		<poisson_interarrival>30</poisson_interarrival>
+		<delay_sensitivity>1</delay_sensitivity>
+		<active_period>10</active_period>
+		<idle_period>20</idle_period>
+		<data_upload>800</data_upload>
+		<data_download>50</data_download>
+		<task_length>1200</task_length>
+		<required_core>1</required_core>
+		<vm_utilization_on_edge>10</vm_utilization_on_edge>
+		<vm_utilization_on_cloud>1</vm_utilization_on_cloud>
+		<vm_utilization_on_mobile>50</vm_utilization_on_mobile>
+		<max_delay_requirement>3.0</max_delay_requirement>
+	</application>
+	<application name="HEAVY_COMP">
+		<usage_percentage>15</usage_percentage>
+		<prob_cloud_selection>40</prob_cloud_selection>
+		<poisson_interarrival>60</poisson_interarrival>
+		<delay_sensitivity>1</delay_sensitivity>
+		<active_period>60</active_period>
+		<idle_period>60</idle_period>
+		<data_upload>200</data_upload>
+		<data_download>200</data_download>
+		<task_length>5000</task_length>
+		<required_core>1</required_core>
+		<vm_utilization_on_edge>30</vm_utilization_on_edge>
+		<vm_utilization_on_cloud>3</vm_utilization_on_cloud>
+		<vm_utilization_on_mobile>80</vm_utilization_on_mobile>
+		<max_delay_requirement>5.0</max_delay_requirement>
+	</application>
+	<application name="INFOTAINMENT">
+		<usage_percentage>20</usage_percentage>
+		<prob_cloud_selection>15</prob_cloud_selection>
+		<poisson_interarrival>7</poisson_interarrival>
+		<delay_sensitivity>1</delay_sensitivity>
+		<active_period>15</active_period>
+		<idle_period>45</idle_period>
+		<data_upload>25</data_upload>
+		<data_download>3500</data_download>
+		<task_length>700</task_length>
+		<required_core>1</required_core>
+		<vm_utilization_on_edge>10</vm_utilization_on_edge>
+		<vm_utilization_on_cloud>1</vm_utilization_on_cloud>
+		<vm_utilization_on_mobile>30</vm_utilization_on_mobile>
+		<max_delay_requirement>3.0</max_delay_requirement>
+	</application>
+	<application name="IOT_PING">
+		<usage_percentage>10</usage_percentage>
+		<prob_cloud_selection>10</prob_cloud_selection>
+		<poisson_interarrival>2</poisson_interarrival>
+		<delay_sensitivity>1</delay_sensitivity>
+		<active_period>120</active_period>
+		<idle_period>0</idle_period>
+		<data_upload>4</data_upload>
+		<data_download>2</data_download>
+		<task_length>50</task_length>
+		<required_core>1</required_core>
+		<vm_utilization_on_edge>2</vm_utilization_on_edge>
+		<vm_utilization_on_cloud>0.2</vm_utilization_on_cloud>
+		<vm_utilization_on_mobile>10</vm_utilization_on_mobile>
+		<max_delay_requirement>5.0</max_delay_requirement>
+	</application>
+</applications>

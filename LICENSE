@@ -1,0 +1,18 @@
+CarbonCog is released under the GNU General Public License v2.0
+(GPLv2), inherited from the EdgeCloudSim simulator on which it
+depends.
+
+EdgeCloudSim is Copyright (c) Cagatay Sonmez, Atay Ozgovde, and Cem
+Ersoy and is also distributed under GPLv2. See
+https://github.com/CagataySonmez/EdgeCloudSim for the upstream
+project.
+
+The full text of the GNU General Public License v2.0 is available at:
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
+
+You should have received a copy of the GNU General Public License
+along with the EdgeCloudSim distribution; if not, write to:
+
+    Free Software Foundation, Inc.
+    51 Franklin Street, Fifth Floor
+    Boston, MA 02110-1301 USA

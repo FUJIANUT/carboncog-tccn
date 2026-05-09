@@ -1,0 +1,61 @@
+# --- EdgeCloudSim simulation outputs ----------------------------------
+sim_results/
+**/sim_results/
+*.log
+*_TASKS.csv
+*_COG_TASKS.csv
+*_COG_SUMMARY.txt
+*_SUMMARY.txt
+*_AP_DOWNLOAD_DELAY.log
+*_AP_UPLOAD_DELAY.log
+*_LOCATION.log
+*_VM_LOAD.log
+*_GENERIC.log
+
+# --- Build artefacts ---------------------------------------------------
+*.class
+*.jar
+build/
+bin/
+out/
+target/
+
+# --- IDEs --------------------------------------------------------------
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# --- Python / scripts --------------------------------------------------
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# --- macOS / Linux junk ------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# --- LaTeX (in case anyone drops a paper here) ------------------------
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+
+# --- Local override / personal config ---------------------------------
+.envrc
+.env
+*.local.properties
